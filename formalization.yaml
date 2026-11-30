@@ -1,0 +1,44 @@
+version: "v0.4"
+project:
+  name: Periodic domino problem
+  description: Undecidability of periodic tiling by finite sets of Wang tiles, even when the tilesets have NW-deterministic, NW-commutative, SE-identical, and other restrictions.
+  authors:
+    - name: Alex P. Klinkhamer
+      orcid: "0000-0002-2079-0164"
+  license: 0BSD
+classification:
+  arxiv: [math.LO, cs.FL]
+  msc2020: ["52C20"]
+sources:
+  - title: Undecidability of the Global Fixed Point Attractor Problem on Circular Cellular Automata
+    authors: [Jacques Mazoyer, Ivan Rapaport]
+    id: hal-02102003
+    location: https://hal.science/hal-02102003
+    relationship: adapts
+    note: We adapt the halting reduction in §4, Proposition 3 of the 1997 LIP report. Figures 4–11 are the source for our transcription of the Robinson/Kari tiles and board construction.
+  - title: Verifying Livelock Freedom on Parameterized Rings and Chains
+    authors: [Alex P. Klinkhamer, Ali Ebnenasir]
+    id: 10.1007/978-3-319-03089-0_12
+    relationship: background
+    note: The ring-protocol reduction connects a process transition to a tile whose south and east edges carry the same output.
+  - title: "CircLife: Monotonous Life on a Circle Planet"
+    type: web post
+    location: https://grencez.dev/2019/circlife-20190310/
+    relationship: adapts
+    note: We adapt the encoding linked in this post, which replaces each Wang tile with nine action tiles and their transposes. The Lean proof establishes all five restrictions for the resulting tile set.
+automation:
+  methods:
+    - method: agent
+      framework: Lean 4 and Mathlib
+      tool_setup: AI-assisted extraction, statement and proof writing, and local compilation.
+  spend_usd: not tracked
+status:
+  scope: No computable predicate decides periodic tilability. Correctness only on the jointly restricted inputs is already impossible, so the same holds for each individual restriction.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+fidelity:
+  divergences: The main statement uses positive row and column periods, equivalently a repeating rectangular block. No efficient executable compiler is claimed.
+review:
+  status: self-assessed
+  notes: The author reviewed the public theorem definitions.
