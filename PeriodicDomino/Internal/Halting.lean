@@ -20,12 +20,12 @@ theorem fromHalting_correct (c : Code) : (c.eval 0).Dom ↔ HasPeriodicTiling (f
 theorem fromHalting_restricted (c : Code) :
     let s := fromHalting c
     NWDeterministic s ∧ NWCommutative s ∧ SEIdentical s ∧
-      SelfDisabling s ∧ GrandparentExclusion s := encoded_restricted _
+      ParentIncompatible s ∧ GrandparentIncompatible s := encoded_restricted _
 
 theorem ActionWang.noDecider :
     ¬ ∃ P : Finset Tile → Prop, ComputablePred P ∧
       ∀ s, NWDeterministic s ∧ NWCommutative s ∧ SEIdentical s ∧
-        SelfDisabling s ∧ GrandparentExclusion s → (P s ↔ HasPeriodicTiling s) := by
+        ParentIncompatible s ∧ GrandparentIncompatible s → (P s ↔ HasPeriodicTiling s) := by
   rintro ⟨P, hp, he⟩
   have red : (fun c : Code => (c.eval 0).Dom) ≤₀ P :=
     ⟨fromHalting, computable_fromHalting, fun c =>

@@ -78,7 +78,7 @@ private theorem compatible_of_inputs {ξ : Xi} {a b : ℕ} (h : Compatible (tile
 theorem encoded_restricted (ts : NwDeterministicTileSet) :
     let s := encoded ts
     NWDeterministic s ∧ NWCommutative s ∧ SEIdentical s ∧
-      SelfDisabling s ∧ GrandparentExclusion s := by
+      ParentIncompatible s ∧ GrandparentIncompatible s := by
   let p := tileSetToCirclife ts
   have hd : p.deterministic := tileSetToCirclife_deterministic ts
   have hc : p.commutative := tileSetToCirclife_commutative ts

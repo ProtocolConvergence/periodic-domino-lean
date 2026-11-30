@@ -49,11 +49,11 @@ def NWCommutative (s : Finset Tile) : Prop :=
 def SEIdentical (s : Finset Tile) : Prop := ∀ t ∈ s, t.S = t.E
 
 /-- With E=S as output, replacing either input by that output disables the pair. -/
-def SelfDisabling (s : Finset Tile) : Prop :=
+def ParentIncompatible (s : Finset Tile) : Prop :=
   ∀ t ∈ s, ¬ Compatible s t.W t.E ∧ ¬ Compatible s t.N t.E
 
 /-- After two linked tiles, neither original input may pair with the final output. -/
-def GrandparentExclusion (s : Finset Tile) : Prop :=
+def GrandparentIncompatible (s : Finset Tile) : Prop :=
   ∀ t ∈ s, ∀ u ∈ s, (t.E = u.W ∨ t.E = u.N) → ¬ Compatible s t.W u.E ∧ ¬ Compatible s t.N u.E
 
 end PeriodicDomino.Wang

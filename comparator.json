@@ -7,8 +7,8 @@
     "PeriodicDomino.Wang.nw_deterministic_undecidable",
     "PeriodicDomino.Wang.nw_commutative_undecidable",
     "PeriodicDomino.Wang.se_identical_undecidable",
-    "PeriodicDomino.Wang.self_disabling_undecidable",
-    "PeriodicDomino.Wang.grandparent_exclusion_undecidable"
+    "PeriodicDomino.Wang.parent_incompatible_undecidable",
+    "PeriodicDomino.Wang.grandparent_incompatible_undecidable"
   ],
   "definition_names": [],
   "permitted_axioms": [

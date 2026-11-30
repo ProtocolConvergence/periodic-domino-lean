@@ -19,12 +19,12 @@ abbrev UndecidableOn (promise : Finset Tile → Prop) : Prop :=
 theorem restricted_undecidable :
     UndecidableOn (fun s =>
       NWDeterministic s ∧ NWCommutative s ∧ SEIdentical s ∧
-      SelfDisabling s ∧ GrandparentExclusion s) := by
+      ParentIncompatible s ∧ GrandparentIncompatible s) := by
   exact ActionWang.noDecider
 
 private theorem weaken {promise : Finset Tile → Prop}
     (h : ∀ s, NWDeterministic s ∧ NWCommutative s ∧ SEIdentical s ∧
-      SelfDisabling s ∧ GrandparentExclusion s → promise s) :
+      ParentIncompatible s ∧ GrandparentIncompatible s → promise s) :
     UndecidableOn promise := by
   rintro ⟨P, hp, agrees⟩
   exact restricted_undecidable ⟨P, hp, fun s hs => agrees s (h s hs)⟩
@@ -38,10 +38,10 @@ theorem nw_commutative_undecidable : UndecidableOn NWCommutative := by
 theorem se_identical_undecidable : UndecidableOn SEIdentical := by
   exact weaken fun _ h => h.2.2.1
 
-theorem self_disabling_undecidable : UndecidableOn SelfDisabling := by
+theorem parent_incompatible_undecidable : UndecidableOn ParentIncompatible := by
   exact weaken fun _ h => h.2.2.2.1
 
-theorem grandparent_exclusion_undecidable : UndecidableOn GrandparentExclusion := by
+theorem grandparent_incompatible_undecidable : UndecidableOn GrandparentIncompatible := by
   exact weaken fun _ h => h.2.2.2.2
 
 end PeriodicDomino.Wang

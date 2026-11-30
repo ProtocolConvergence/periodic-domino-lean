@@ -49,11 +49,11 @@ def NWCommutative (s : Finset Tile) : Prop :=
 def SEIdentical (s : Finset Tile) : Prop := ∀ t ∈ s, t.S = t.E
 
 /-- With E=S as output, replacing either input by that output disables the pair. -/
-def SelfDisabling (s : Finset Tile) : Prop :=
+def ParentIncompatible (s : Finset Tile) : Prop :=
   ∀ t ∈ s, ¬ Compatible s t.W t.E ∧ ¬ Compatible s t.N t.E
 
 /-- After two linked tiles, neither original input may pair with the final output. -/
-def GrandparentExclusion (s : Finset Tile) : Prop :=
+def GrandparentIncompatible (s : Finset Tile) : Prop :=
   ∀ t ∈ s, ∀ u ∈ s, (t.E = u.W ∨ t.E = u.N) → ¬ Compatible s t.W u.E ∧ ¬ Compatible s t.N u.E
 
 theorem undecidable : ¬ ComputablePred HasPeriodicTiling := by
@@ -67,7 +67,7 @@ abbrev UndecidableOn (promise : Finset Tile → Prop) : Prop :=
 theorem restricted_undecidable :
     UndecidableOn (fun s =>
       NWDeterministic s ∧ NWCommutative s ∧ SEIdentical s ∧
-      SelfDisabling s ∧ GrandparentExclusion s) := by
+      ParentIncompatible s ∧ GrandparentIncompatible s) := by
   sorry
 
 theorem nw_deterministic_undecidable : UndecidableOn NWDeterministic := by
@@ -79,10 +79,10 @@ theorem nw_commutative_undecidable : UndecidableOn NWCommutative := by
 theorem se_identical_undecidable : UndecidableOn SEIdentical := by
   sorry
 
-theorem self_disabling_undecidable : UndecidableOn SelfDisabling := by
+theorem parent_incompatible_undecidable : UndecidableOn ParentIncompatible := by
   sorry
 
-theorem grandparent_exclusion_undecidable : UndecidableOn GrandparentExclusion := by
+theorem grandparent_incompatible_undecidable : UndecidableOn GrandparentIncompatible := by
   sorry
 
 end PeriodicDomino.Wang
