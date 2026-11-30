@@ -1,4 +1,4 @@
-# Periodic domino problem
+# Undecidability of the Periodic Domino Problem when south and east are indistinguishable
 
 No algorithm decides whether a finite Wang tile set admits a tiling of the integer plane with positive row and column periods.
 The problem remains undecidable even when the tiles are restricted to be: NW-deterministic, NW-commutative, SE-identical, parent-incompatible, and grandparent-incompatible.

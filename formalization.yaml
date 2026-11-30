@@ -1,7 +1,7 @@
 version: "v0.4"
 project:
-  name: Periodic domino problem
-  description: Undecidability of periodic tiling by finite sets of Wang tiles, even when the tilesets have NW-deterministic, NW-commutative, SE-identical, and other restrictions.
+  name: Undecidability of the Periodic Domino Problem when south and east are indistinguishable
+  description: Periodic tiling by a finite set of Wang tiles is undecidable even when the tileset is simultaneously NW-deterministic, NW-commutative, SE-identical, parent-incompatible, and grandparent-incompatible.
   authors:
     - name: Alex P. Klinkhamer
       orcid: "0000-0002-2079-0164"
@@ -25,7 +25,7 @@ sources:
   - title: "CircLife: Monotonous Life on a Circle Planet"
     location: https://grencez.dev/2019/circlife-20190310/
     relationship: adapts
-    note: We adapt the encoding linked in this post, which replaces each Wang tile with nine action tiles and their transposes. The Lean proof establishes all five restrictions for the resulting tile set.
+    note: We adapt the encoding linked in this post, which replaces each Wang tile with nine action tiles and their transposes. The Lean proof establishes all five restrictions for the resulting tileset.
 automation:
   methods:
     - method: agent
