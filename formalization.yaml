@@ -5,6 +5,7 @@ project:
   authors:
     - name: Alex P. Klinkhamer
       orcid: "0000-0002-2079-0164"
+  responsible_maintainers: ["Alex P. Klinkhamer"]
   license: 0BSD
 classification:
   arxiv: [math.LO, cs.FL]
@@ -22,7 +23,6 @@ sources:
     relationship: background
     note: The ring-protocol reduction connects a process transition to a tile whose south and east edges carry the same output.
   - title: "CircLife: Monotonous Life on a Circle Planet"
-    type: web post
     location: https://grencez.dev/2019/circlife-20190310/
     relationship: adapts
     note: We adapt the encoding linked in this post, which replaces each Wang tile with nine action tiles and their transposes. The Lean proof establishes all five restrictions for the resulting tile set.
