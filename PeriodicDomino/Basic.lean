@@ -24,13 +24,17 @@ def Tile.codeEquiv : Tile ≃ ℕ × ℕ × ℕ × ℕ where
 
 instance : Denumerable Tile := Denumerable.ofEquiv _ Tile.codeEquiv
 
-/-- Edge-matching on the integer plane with at least one nonzero translation period. -/
+/-- A tiling uses tiles from `s` and matches colors across every shared edge. -/
+def IsTiling (s : Finset Tile) (f : ℤ → ℤ → Tile) : Prop :=
+  (∀ row col, (f row col).S = (f (row + 1) col).N) ∧
+  (∀ row col, (f row col).E = (f row (col + 1)).W) ∧
+  ∀ row col, f row col ∈ s
+
+/-- A rectangular block can be repeated across the plane, matching at both seams. -/
 def HasPeriodicTiling (s : Finset Tile) : Prop :=
-  ∃ f : ℤ → ℤ → Tile,
-    (∀ row col, (f row col).S = (f (row + 1) col).N) ∧
-    (∀ row col, (f row col).E = (f row (col + 1)).W) ∧
-    (∀ row col, f row col ∈ s) ∧
-    ∃ row_period col_period : ℤ, (row_period ≠ 0 ∨ col_period ≠ 0) ∧ ∀ row col, f (row + row_period) (col + col_period) = f row col
+  ∃ (f : ℤ → ℤ → Tile) (height width : ℕ), IsTiling s f ∧ 0 < height ∧ 0 < width ∧
+    (∀ row col, f (row + height) col = f row col) ∧
+    (∀ row col, f row (col + width) = f row col)
 
 /-- An allowed unordered pair of west and north colors. -/
 def Compatible (s : Finset Tile) (a b : ℕ) : Prop :=

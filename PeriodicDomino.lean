@@ -1,6 +1,7 @@
 module
 
-public import PeriodicDomino.Basic
+public import PeriodicDomino.Periodicity
+public import PeriodicDomino.Symmetry
 
 public section
 
