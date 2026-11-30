@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PeriodicDomino.Wang.undecidable",
+    "PeriodicDomino.Wang.restricted_undecidable",
+    "PeriodicDomino.Wang.nw_deterministic_undecidable",
+    "PeriodicDomino.Wang.nw_commutative_undecidable",
+    "PeriodicDomino.Wang.se_identical_undecidable",
+    "PeriodicDomino.Wang.self_disabling_undecidable",
+    "PeriodicDomino.Wang.grandparent_exclusion_undecidable"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
